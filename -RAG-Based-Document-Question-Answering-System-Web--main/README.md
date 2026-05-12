@@ -1,86 +1,132 @@
-# -RAG-Based-Document-Question-Answering-System-Web-
-This project is a lightweight Retrieval-Augmented Generation (RAG) pipeline built with **Python**, **Flask**, **FAISS**, **LLM (OpenAI/Ollama)**, and **Docker**. Upload a PDF and ask questions — the app fetches relevant document chunks and answers using an LLM.
 # 🧠 RAG-Based Document Question Answering System
 
-This project is a lightweight Retrieval-Augmented Generation (RAG) pipeline built with **Python**, **Flask**, **FAISS**, **LLM (OpenAI/Ollama)**, and **Docker**. Upload a PDF and ask questions — the app fetches relevant document chunks and answers using an LLM.
+This project is a lightweight **Retrieval-Augmented Generation (RAG)** pipeline that allows users to upload PDF documents and ask questions based on their content. It uses **Python**, **Flask**, **FAISS** for vector storage, and **Ollama** for local LLM inference.
 
 ---
-![image alt](https://github.com/Rohithreddychappidi/-RAG-Based-Document-Question-Answering-System-Web-/blob/d7e6a078fbb44f9e905b2a2d38eb5ffc88b59f0b/Screenshot%20from%202025-08-03%2022-18-55.png)
+
 ## 🚀 Features
 
-- 📄 Upload a PDF and process it into chunks
-- 🧠 Uses FAISS vector store for fast semantic search
-- 🔍 Embeds using OpenAI or local `ollama.embeddings`
-- 🤖 Answers questions using a Language Model (LLM)
-- 🐳 Easily deployable using Docker
+- 📄 **PDF Upload**: Process and split PDF documents into manageable chunks.
+- 🧠 **Semantic Search**: Uses FAISS vector store for efficient document retrieval.
+- 🔍 **Embeddings**: Powered by HuggingFace `sentence-transformers`.
+- 🤖 **Local LLM**: Answers questions using local models via Ollama (e.g., Mistral).
+- 🌐 **Web Interface**: Simple and intuitive UI for uploading and chatting.
+- 🐳 **Dockerized**: Ready for containerized deployment.
 
 ---
 
 ## 🧰 Tech Stack
 
-| Layer           | Tool / Library           |
-|----------------|--------------------------|
-| Frontend       | HTML + JavaScript (Flask template) |
-| Backend        | Flask (Python)            |
-| Embeddings     | OpenAI / Ollama           |
-| Vector Store   | FAISS                     |
-| LLM            | OpenAI Chat / LLaMA via Ollama |
-| Deployment     | Docker                    |
+| Component      | Technology                                     |
+|----------------|------------------------------------------------|
+| **Frontend**   | HTML5, JavaScript (Flask Templates)            |
+| **Backend**    | Flask (Python)                                 |
+| **Embeddings** | HuggingFace (via LangChain)                    |
+| **Vector Store**| FAISS                                         |
+| **LLM**        | Ollama (Mistral)                               |
+| **Framework**  | LangChain                                      |
+| **Deployment** | Docker                                         |
 
 ---
 
-## 🛠️ Installation
+## 🛠️ Installation & Setup
 
-### 1. Clone the repo
+### 1. Prerequisites
+- **Python 3.9+**
+- **Ollama**: [Download and install Ollama](https://ollama.com/)
+- **Mistral Model**: Pull the model by running:
+  ```bash
+  ollama pull mistral
+  ```
 
+### 2. Clone the Repository
 ```bash
-git clone https://github.com/your-username/rag_app.git
-cd rag_app
+git clone https://github.com/your-username/-RAG-Based-Document-Question-Answering-System-Web--main.git
+cd -RAG-Based-Document-Question-Answering-System-Web--main
+```
 
-#2. Set up Python environment
+### 3. Set up Python Environment
+```bash
+# Create a virtual environment
+python -m venv venv
 
-python3 -m venv venv
+# Activate the virtual environment
+# On Windows:
+.\venv\Scripts\activate
+# On Linux/macOS:
 source venv/bin/activate
-pip install -r requirements.txt
 
+# Install dependencies
+pip install -r requirement.txt
+```
+
+### 4. Run the Application
+```bash
 python app.py
+```
+The app will be available at `http://localhost:5000`.
 
-
-🐳 Docker Deployment
-1. Build Docker Image
-
-docker build -t rag_app .
-
-2. Run Container
-
-docker run -p 5000:5000 rag_app
-
-📁 Project Structure
-csharp
-Copy
-Edit
-rag_app/
-├── app.py                # Flask backend
-├── templates/
-│   └── index.html        # Upload + Chat UI
-├── static/
-│   └── styles.css        # Optional styles
-├── rag_pipeline.py       # Core RAG logic (loading, embedding, retrieval)
-├── Dockerfile            # For Docker container
-├── requirements.txt      # Python dependencies
-└── README.md             # Project overview
-
-✍️ Example Use
-Upload a PDF file
-Ask: "What is the main topic of the document?"
-LLM replies using the most relevant context from the uploaded document
-
-----
-📦 Requirements
-Python 3.9+
-Docker (optional, for containerization)
-FAISS
-Flask
-LangChain
-OpenAI / Ollama
 ---
+
+## 🐳 Docker Deployment
+
+To run the application using Docker:
+
+1. **Build the Docker Image**:
+   ```bash
+   docker build -t rag-app .
+   ```
+
+2. **Run the Container**:
+   ```bash
+   docker run -p 5000:5000 rag-app
+   ```
+
+---
+
+## 📁 Project Structure
+
+```text
+├── app.py                # Flask backend and API routes
+├── rag_chain.py          # Core RAG logic (loading, embedding, retrieval)
+├── templates/
+│   └── index.html        # Web interface
+├── static/               # CSS and JS files
+├── uploads/              # Temporary storage for uploaded PDFs
+├── requirement.txt       # Python dependencies
+├── Dockerfile            # Containerization configuration
+└── README.md             # Project documentation
+```
+
+---
+
+## ✍️ Usage Example
+
+1. **Upload**: Select a PDF file and click "Upload".
+2. **Ask**: Enter a question like *"What is the main conclusion of this document?"*
+3. **Answer**: The system retrieves the most relevant context and generates an answer using the Mistral LLM.
+
+---
+
+## 📦 Requirements
+
+- `langchain`
+- `langchain-community`
+- `pypdf`
+- `faiss-cpu`
+- `sentence-transformers`
+- `flask`
+- `flask-cors`
+- `torch`
+
+---
+
+## 🤝 Contributing
+
+Feel free to fork this repository and submit pull requests for any improvements or bug fixes.
+
+---
+
+## 📜 License
+
+This project is open-source and available under the [MIT License](LICENSE).
